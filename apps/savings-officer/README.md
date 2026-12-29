@@ -13,9 +13,9 @@
 | 저장소 | 현재 역할 |
 |---|---|
 | [capstone](../../README.md) | 공식 최신 Monorepo·전체 실행 소스·개발 이력 보존 |
-| [officer](https://github.com/zohijin-k/26-2-savings-officer) | 두배적금 공용 백엔드 + 담당자 프런트 |
-| [applicant](https://github.com/zohijin-k/26-2-savings-applicant) | 두배적금 신청자 프런트 |
-| [youth](https://github.com/zohijin-k/26-2-youth) | 취업지원패키지·범용 청년사업의 독립 백엔드 + 신청자·담당자 프런트 |
+| [officer](https://github.com/ijinzoh/26-2-savings-officer) | 두배적금 공용 백엔드 + 담당자 프런트 |
+| [applicant](https://github.com/ijinzoh/26-2-savings-applicant) | 두배적금 신청자 프런트 |
+| [youth](https://github.com/ijinzoh/26-2-youth) | 취업지원패키지·범용 청년사업의 독립 백엔드 + 신청자·담당자 프런트 |
 
 두배적금은 **officer 백엔드 하나(8000)**에 applicant 프런트(5173)와 officer 프런트(5174)를 연결합니다. 신청·파일은 officer의 로컬 DB·저장소에 저장됩니다. applicant 저장소의 보존 백엔드를 동시에 실행하지 않습니다. youth는 별도 API·DB이며 같은 서비스가 아닙니다.
 
@@ -77,7 +77,7 @@ python -c "from engine_v2.tools.fetch_own_models import verify_models; verify_mo
 
 담당자 결정·메모는 `expected_revision`, 일괄 처리는 `expected_revisions`를 보내는 Review CAS(compare-and-swap)를 사용합니다. 오래된 revision은 충돌로 처리하며 전체 심사 내용을 덮어쓰지 않습니다. 제출 후 문서 변경 잠금과 트랜잭션 회귀도 유지합니다. 세션은 단일 프로세스 가정을 포함하므로 다중 worker 안전성을 보장하지 않습니다.
 
-youth의 canonical `PAYMENT_RECEIPT`는 OCR·Document AI를 우회하는 수동 검토 정책이며 이 저장소의 일반 문서 정책을 youth에 일괄 복사하지 않습니다. [youth 정책표](https://github.com/zohijin-k/26-2-youth/blob/main/docs/phase7-policy-decisions.md)의 P1–P19는 11-23 기준 표입니다. 11-27 공통 OCR 동기화로 OCR 기술에 속하는 P7·P13·P14·P18·P19는 youth에도 같은 코드로 들어갔고, 나머지 사업 판정 정책 행은 미결이며 현재 youth 판정을 유지합니다. 선택적 담당자 AI 종합의견은 규칙 판정과 별개이고 기본 로컬 검증에서는 비활성화합니다.
+youth의 canonical `PAYMENT_RECEIPT`는 OCR·Document AI를 우회하는 수동 검토 정책이며 이 저장소의 일반 문서 정책을 youth에 일괄 복사하지 않습니다. [youth 정책표](https://github.com/ijinzoh/26-2-youth/blob/main/docs/phase7-policy-decisions.md)의 P1–P19는 11-23 기준 표입니다. 11-27 공통 OCR 동기화로 OCR 기술에 속하는 P7·P13·P14·P18·P19는 youth에도 같은 코드로 들어갔고, 나머지 사업 판정 정책 행은 미결이며 현재 youth 판정을 유지합니다. 선택적 담당자 AI 종합의견은 규칙 판정과 별개이고 기본 로컬 검증에서는 비활성화합니다.
 
 ## 시험과 확인된 범위
 
@@ -101,20 +101,20 @@ subprocess.run(['node', '--test', *files], check=True)
 NODE_TESTS
 ```
 
-**현재 기준(코드 `bc7c192` — main의 글자층 화면 일치 확인 병합 시점, 2026-11-30 측정. 그 뒤 main 변경은 문서·CI뿐):** 전체 pytest **5,663 passed / 5 skipped / 0 failed**(own 모델 설치, 합성 글꼴 없음 → 글꼴 시험 3건 skip, 저장소별 해당 없음 2건 skip). CI 필수 목록(`.github/ci/backend.py`)과 로컬 재현 명령은 [CI 안내](.github/ci/README.md), 전체 검증 절차는 [인수인계 안내](https://github.com/zohijin-k/26-2-capstone/blob/main/handoff/06-run-and-verify.md)를 봅니다. 아래 Phase 8 수치는 11-23 기록입니다.
+**현재 기준(코드 `bc7c192` — main의 글자층 화면 일치 확인 병합 시점, 2026-11-30 측정. 그 뒤 main 변경은 문서·CI뿐):** 전체 pytest **5,663 passed / 5 skipped / 0 failed**(own 모델 설치, 합성 글꼴 없음 → 글꼴 시험 3건 skip, 저장소별 해당 없음 2건 skip). CI 필수 목록(`.github/ci/backend.py`)과 로컬 재현 명령은 [CI 안내](.github/ci/README.md), 전체 검증 절차는 [인수인계 안내](https://github.com/ijinzoh/26-2-capstone/blob/main/handoff/06-run-and-verify.md)를 봅니다. 아래 Phase 8 수치는 11-23 기록입니다.
 
-Phase 8 기술 PR [#43](https://github.com/zohijin-k/26-2-savings-officer/pull/43)·[#44](https://github.com/zohijin-k/26-2-savings-officer/pull/44)의 기존 검증은 Python **5,124**, 프런트 **70**개 통과(실패·오류·skip 0)입니다. 코드 main에서 접근 제어·신청자 제출 투영·bulk revision 핵심 **171**개를 추가 확인했습니다. 전체 결과는 검증 HEAD와 코드 main의 실행 코드·테스트 동일성으로 연결한 과거 결과이며 README 수정에서 전체 시험을 새로 실행했다는 뜻이 아닙니다. GitHub Actions의 event/pr-head/latest-main backend/frontend 검증과 로컬 전체 suite는 범위가 다릅니다. 기존 bundle·deprecation 경고는 지원 승인으로 바꾸지 않습니다.
+Phase 8 기술 PR [#43](https://github.com/ijinzoh/26-2-savings-officer/pull/43)·[#44](https://github.com/ijinzoh/26-2-savings-officer/pull/44)의 기존 검증은 Python **5,124**, 프런트 **70**개 통과(실패·오류·skip 0)입니다. 코드 main에서 접근 제어·신청자 제출 투영·bulk revision 핵심 **171**개를 추가 확인했습니다. 전체 결과는 검증 HEAD와 코드 main의 실행 코드·테스트 동일성으로 연결한 과거 결과이며 README 수정에서 전체 시험을 새로 실행했다는 뜻이 아닙니다. GitHub Actions의 event/pr-head/latest-main backend/frontend 검증과 로컬 전체 suite는 범위가 다릅니다. 기존 bundle·deprecation 경고는 지원 승인으로 바꾸지 않습니다.
 
 ## 버전과 release-manifest
 
-README 정리 직전 확인한 최신 코드 main은 [`006f151b67801340bc50302ec2d66dd900024b0b`](https://github.com/zohijin-k/26-2-savings-officer/commit/006f151b67801340bc50302ec2d66dd900024b0b)입니다. 문서 전용 병합 이후의 현재 main SHA는 [GitHub main 조회](https://api.github.com/repos/zohijin-k/26-2-savings-officer/commits/main) 또는 아래 명령으로 확인합니다. 문서 커밋 SHA와 코드 검증 기준 SHA를 혼동하지 않습니다.
+README 정리 직전 확인한 최신 코드 main은 [`006f151b67801340bc50302ec2d66dd900024b0b`](https://github.com/ijinzoh/26-2-savings-officer/commit/006f151b67801340bc50302ec2d66dd900024b0b)입니다. 문서 전용 병합 이후의 현재 main SHA는 [GitHub main 조회](https://api.github.com/repos/ijinzoh/26-2-savings-officer/commits/main) 또는 아래 명령으로 확인합니다. 문서 커밋 SHA와 코드 검증 기준 SHA를 혼동하지 않습니다.
 
 ```bash
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ```
 
-[전체 release-manifest](https://github.com/zohijin-k/26-2-capstone/blob/82c774d9d3e7678ccb5a648cc6d107bdcd3c6658/README.md#release-manifest)는 네 코드 기준 SHA와 검증 범위를 연결합니다. 전체 내부 `release-manifest.final.json`과 증거·소스 아카이브는 비공개로 보존하며 공개 링크를 만들지 않습니다.
+[전체 release-manifest](https://github.com/ijinzoh/26-2-capstone/blob/82c774d9d3e7678ccb5a648cc6d107bdcd3c6658/README.md#release-manifest)는 네 코드 기준 SHA와 검증 범위를 연결합니다. 전체 내부 `release-manifest.final.json`과 증거·소스 아카이브는 비공개로 보존하며 공개 링크를 만들지 않습니다.
 ## 개인정보·권리·검증 한계
 
 시험에는 합성 정보와 임시 DB·저장소만 사용합니다. 실서류·주민번호·OCR 원문·환경변수·쿠키·DB·업로드·모델·비공개 증거와 소스 스냅샷을 Git/PR에 올리지 않습니다. 마스킹이 원본 파일을 익명화한다는 뜻은 아닙니다. 실제 외부 OCR/LLM 호출과 실서류 정확도·신뢰도 보정, 최종 SHA 전체 브라우저 흐름, 다중 worker 세션·잠금은 이번 문서 검증으로 승인하지 않습니다.

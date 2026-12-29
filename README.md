@@ -38,7 +38,7 @@
 <summary>선택 사항 · 가상 자료로 로컬 실행 및 회귀 시험</summary>
 
 ```bash
-git clone https://github.com/zohijin-k/26-2-capstone.git && cd 26-2-capstone
+git clone https://github.com/ijinzoh/26-2-capstone.git && cd 26-2-capstone
 scripts/setup.sh            # officer·youth venv(해시 잠금), 세 프런트 npm ci, 합성 개발용 .env(임의 비밀값) 생성
 scripts/fetch-models.sh     # PP-OCRv5 ONNX 모델 3개를 받아 고정 SHA-256 확인 (폐쇄망: --from <폴더>)
 scripts/verify-models.sh    # 모델 해시 = 코드 고정값 = manifest = apps/SOURCES.json
@@ -83,9 +83,9 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 
 공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `c7ce6fc9a75aee7533aff71ba81817ddecd09a49a2b3ff058fb50303e3e2312d`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
-원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)는 비공개로 보관하며 팀원만 볼 수 있습니다. 이력과 PR은 그대로 남아 있습니다.
+원본 저장소(GitHub `ijinzoh/26-2-savings-officer`, `-savings-applicant`, `-youth`)는 비공개로 보관하며 팀원만 볼 수 있습니다. 이력과 PR은 그대로 남아 있습니다.
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
-`main`은 최신 검증 소스이며 공식 개발·기술 인수인계 기준입니다. [`history`](https://github.com/zohijin-k/26-2-capstone/tree/history)는 통합 직전 코드·폴더·README(`82c774d`)를 그대로 보존합니다. 그 이전 태그 `archive/*`도 유지합니다.
+`main`은 최신 검증 소스이며 공식 개발·기술 인수인계 기준입니다. [`history`](https://github.com/ijinzoh/26-2-capstone/tree/history)는 통합 직전 코드·폴더·README(`82c774d`)를 그대로 보존합니다. 그 이전 태그 `archive/*`도 유지합니다.
 
 미병합 실험·기술 검증 이력은 별도로 검증한 **비공개 Git bundle**, 개발·검토·병합 및 기각 기록은 기존 PR에서 추적합니다. [브랜치·보존·복원 안내](handoff/26-branch-history-preservation.md)를 참고하세요.
 
