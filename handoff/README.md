@@ -70,7 +70,7 @@
 | `handoff/` | 이 인수인계 허브, 검증 말뭉치 생성기·실행기 | — |
 | `legacy/capstone-pre-split/` | 분리 전(2026-11 초) 코드·문서 보관본 | **아니오** — 최신 판독·안전장치가 없음 |
 
-`apps/`의 세 앱은 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)의 검증된 main을 가져온 것입니다.
+`apps/`의 세 앱은 원본 저장소(GitHub `ijinzoh/26-2-savings-officer`, `-savings-applicant`, `-youth`)의 검증된 main을 가져온 것입니다.
 권리가 확인되지 않은 파일(R6 기관 서식 PDF·HWP 원본·로고, R9 youth 작업 기록 화면 캡처)만 빼고 가져왔고, 서식 PDF·로고는 합성 대체본입니다.
 원본 SHA·트리와 뺀 파일 목록은 [apps/SOURCES.json](../apps/SOURCES.json), `python3 scripts/check_sources.py`가 확인합니다. 원본 저장소와 그 PR 이력은 그대로 남아 있습니다.
 
